@@ -38,7 +38,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await _store!.setChatId(_chatIdController.text);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Настройки сохранены')),
+          const SnackBar(content: Text('Settings saved')),
         );
       }
     }
@@ -55,7 +55,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Настройки Telegram'),
+        title: const Text('Telegram Settings'),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -65,7 +65,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const Text(
-                    'Токен бота',
+                    'Bot Token',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
@@ -78,7 +78,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   const SizedBox(height: 16),
                   const Text(
-                    'Chat ID (ID группы или юзера)',
+                    'Chat ID (Group or User ID)',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
@@ -86,14 +86,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     controller: _chatIdController,
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
-                      hintText: '-100xxxxxxxxxx или 12345678',
+                      hintText: '-100xxxxxxxxxx or 12345678',
                     ),
                     keyboardType: TextInputType.phone,
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
                     onPressed: _saveSettings,
-                    child: const Text('Сохранить'),
+                    child: const Text('Save'),
                   ),
                 ],
               ),

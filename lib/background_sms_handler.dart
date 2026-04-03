@@ -19,7 +19,7 @@ Future<void> backgroundMessageHandler(SmsMessage message) async {
 
     if (store.isConfigured) {
       final service = TelegramService(botToken: store.botToken, chatId: store.chatId);
-      final text = 'Новое SMS от ${message.address}:\n${message.body}';
+      final text = 'New SMS from ${message.address}:\n${message.body}';
       await service.sendMessage(text);
     } else {
       debugPrint('Telegram credentials are not configured. Cannot forward SMS.');

@@ -32,7 +32,7 @@ Future<void> initializeService() async {
 /// 
 /// Runs an infinite loop fetching Telegram updates via the [TelegramService].
 /// - Tracks the `last_update_id` to ensure each message is only processed once.
-/// - Parses Telegram replies mentioning "Новое SMS от +X" to extract the originating number.
+/// - Parses Telegram replies mentioning "New SMS from +X" to extract the originating number.
 /// - Forwards the text of the Telegram reply back as a real SMS using `Telephony.backgroundInstance`.
 @pragma('vm:entry-point')
 void onStart(ServiceInstance service) async {
@@ -70,12 +70,12 @@ void onStart(ServiceInstance service) async {
               final replyTo = message['reply_to_message'];
               final replyText = replyTo['text'] as String?;
 
-              if (replyText != null && replyText.startsWith('Новое SMS от ')) {
-                // Extract phone number from format "Новое SMS от +123456789:\nText"
+              if (replyText != null && replyText.startsWith('New SMS from ')) {
+                // Extract phone number from format "New SMS from +123456789:\nText"
                 final parts = replyText.split('\n');
                 if (parts.isNotEmpty) {
                   final firstLine = parts.first;
-                  final phoneMatch = RegExp(r'Новое SMS от (.*):').firstMatch(firstLine);
+                  final phoneMatch = RegExp(r'New SMS from (.*):').firstMatch(firstLine);
 
                   if (phoneMatch != null && phoneMatch.groupCount >= 1) {
                     final phoneNumber = phoneMatch.group(1)!.trim();

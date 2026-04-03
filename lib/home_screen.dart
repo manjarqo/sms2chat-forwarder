@@ -61,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Пересылка SMS'),
+        title: const Text('SMS Forwarding'),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
@@ -86,8 +86,8 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 16),
             Text(
               _isListening
-                  ? 'Прослушивание SMS активно'
-                  : 'Прослушивание SMS не активно. Проверьте разрешения.',
+                  ? 'SMS listening is active'
+                  : 'SMS listening is inactive. Check permissions.',
               style: const TextStyle(fontSize: 18),
               textAlign: TextAlign.center,
             ),
@@ -95,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
             if (!_isListening)
               ElevatedButton(
                 onPressed: _checkPermissionsAndStart,
-                child: const Text('Запросить разрешения и запустить'),
+                child: const Text('Request permissions and start'),
               ),
           ],
         ),
